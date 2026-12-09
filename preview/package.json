@@ -1,0 +1,15 @@
+{
+  "name": "hadramvexa-construction-preview",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@odoo/owl": "^2.8.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
