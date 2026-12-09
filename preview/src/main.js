@@ -1,0 +1,8 @@
+import { Component, mount, xml, useState } from "@odoo/owl";
+import "./style.css";
+class App extends Component {
+ static template = xml`<main><header><strong>HadramVexa / Construction OS</strong><button t-on-click="toggle">AR / EN</button></header><p class="muted" t-esc="state.ar ? 'نسخة معاينة — بيانات تجريبية' : 'Preview — demo data'"/><h1 t-esc="state.ar ? 'لوحة المشاريع' : 'Project portfolio'"/><section class="grid"><article t-foreach="projects" t-as="p" t-key="p.id"><h2 t-esc="state.ar ? p.ar : p.en"/><p class="muted" t-esc="p.id"/><strong class="metric" t-esc="p.progress + '%'"/><progress t-att-value="p.progress" max="100"/><p t-esc="p.value.toLocaleString() + ' SAR'"/><button t-on-click="() => this.state.selected = p.id" t-esc="state.ar ? 'عرض المشروع' : 'View project'"/></article></section><section t-if="state.selected"><h2 t-esc="state.ar ? 'المشروع المحدد' : 'Selected project'"/><p t-esc="state.selected"/><p t-esc="state.ar ? 'تفاصيل المراحل والرقابة المالية قيد التطوير' : 'Stage and financial dashboards under development'"/></section></main>`;
+ setup(){this.state=useState({ar:true,selected:null});this.projects=[{id:"PRJ-001",ar:"عمارة النور",en:"Al Noor Building",progress:52,value:1100000},{id:"PRJ-002",ar:"مجمع الروضة",en:"Al Rawda Complex",progress:45,value:4500000},{id:"PRJ-003",ar:"فلل الياسمين",en:"Jasmine Villas",progress:91,value:2400000}];}
+ toggle(){this.state.ar=!this.state.ar;document.documentElement.lang=this.state.ar?"ar":"en";document.documentElement.dir=this.state.ar?"rtl":"ltr";}
+}
+mount(App,document.getElementById("app"));
