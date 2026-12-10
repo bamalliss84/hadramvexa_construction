@@ -1,0 +1,158 @@
+// HadramVexa Construction OS — Design Tokens
+// Single source of truth. Components reference only these variables.
+// Written in plain CSS syntax so both Dart Sass (preview) and Odoo's libsass compile it.
+
+.hv-root {
+    // ---- Brand ----
+    --hv-navy: #142d40;
+    --hv-teal: #087f8c;
+    --hv-teal-hover: #066b76;
+    --hv-teal-soft: #e6f4f5;
+
+    // ---- Semantic (status — reserved, never used as series colors) ----
+    --hv-success: #16a34a;
+    --hv-success-soft: #e8f6ed;
+    --hv-warning: #d97706;
+    --hv-warning-soft: #fdf3e5;
+    --hv-danger: #dc2626;
+    --hv-danger-soft: #fdecec;
+    --hv-info: #2563eb;
+    --hv-info-soft: #eaf0fd;
+    --hv-neutral-soft: #eef2f6;
+
+    // ---- Surfaces & text ----
+    --hv-bg: #f1f5f9;
+    --hv-surface: #ffffff;
+    --hv-surface-2: #f8fafc;
+    --hv-surface-raised: #ffffff;
+    --hv-sidebar-bg: #142d40;
+    --hv-sidebar-text: #c7d3dd;
+    --hv-sidebar-active: rgba(255, 255, 255, 0.09);
+    --hv-text: #142d40;
+    --hv-text-2: #64748b;
+    --hv-text-3: #94a3b8;
+    --hv-text-on-brand: #ffffff;
+    --hv-border: #e2e8f0;
+    --hv-border-strong: #cbd5e1;
+    --hv-focus: #087f8c;
+    --hv-overlay: rgba(15, 23, 42, 0.45);
+
+    // ---- Chart palette (validated: CVD + normal-vision separation) ----
+    --hv-series-1: #00939f;
+    --hv-series-2: #e5642a;
+    --hv-series-3: #6a4ce2;
+    --hv-series-4: #c98a00;
+    --hv-series-muted: #cbd5e1;
+    --hv-seq-1: #cdeef0;
+    --hv-seq-2: #8fd3d9;
+    --hv-seq-3: #3fb1bc;
+    --hv-seq-4: #00838f;
+    --hv-seq-5: #0b5560;
+    --hv-grid: #e9eef3;
+
+    // ---- Typography ----
+    --hv-font-ar: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+    --hv-font-en: "Inter", "IBM Plex Sans Arabic", system-ui, sans-serif;
+    --hv-font: var(--hv-font-ar);
+    --hv-fs-page: 26px;
+    --hv-fs-section: 19px;
+    --hv-fs-card: 16px;
+    --hv-fs-body: 14px;
+    --hv-fs-label: 13px;
+    --hv-fs-kpi: 28px;
+    --hv-fs-small: 12px;
+    --hv-fw-regular: 400;
+    --hv-fw-medium: 500;
+    --hv-fw-semibold: 600;
+    --hv-fw-bold: 700;
+    --hv-lh: 1.6;
+
+    // ---- Spacing (4 / 8 / 12 / 16 / 24 / 32 / 48) ----
+    --hv-sp-1: 4px;
+    --hv-sp-2: 8px;
+    --hv-sp-3: 12px;
+    --hv-sp-4: 16px;
+    --hv-sp-5: 24px;
+    --hv-sp-6: 32px;
+    --hv-sp-7: 48px;
+
+    // ---- Radius ----
+    --hv-r-sm: 6px;
+    --hv-r-md: 10px;
+    --hv-r-lg: 14px;
+    --hv-r-pill: 999px;
+
+    // ---- Shadows ----
+    --hv-shadow-1: 0 1px 2px rgba(20, 45, 64, 0.06);
+    --hv-shadow-2: 0 4px 14px rgba(20, 45, 64, 0.08);
+    --hv-shadow-3: 0 16px 40px rgba(20, 45, 64, 0.18);
+
+    // ---- Layout ----
+    --hv-sidebar-w: 256px;
+    --hv-sidebar-w-collapsed: 72px;
+    --hv-topbar-h: 60px;
+    --hv-bottomnav-h: 62px;
+    --hv-content-max: 1520px;
+
+    // ---- Z-index ----
+    --hv-z-sticky: 10;
+    --hv-z-sidebar: 30;
+    --hv-z-drawer: 50;
+    --hv-z-modal: 60;
+    --hv-z-toast: 70;
+    --hv-z-tooltip: 80;
+
+    // ---- Motion ----
+    --hv-dur-fast: 120ms;
+    --hv-dur: 200ms;
+    --hv-dur-slow: 320ms;
+    --hv-ease: cubic-bezier(0.2, 0, 0, 1);
+
+    // Breakpoints (documented; used in media queries): 360 / 390 / 768 / 1024 / 1366 / 1920
+}
+
+.hv-root[lang="en"] { --hv-font: var(--hv-font-en); }
+
+// ---- Dark theme: selected values, not an automatic inversion ----
+.hv-root[data-hv-theme="dark"] {
+    color-scheme: dark;
+    --hv-teal: #14a3b3;
+    --hv-teal-hover: #2bb6c5;
+    --hv-teal-soft: rgba(20, 163, 179, 0.14);
+    --hv-success: #22c55e;
+    --hv-success-soft: rgba(34, 197, 94, 0.14);
+    --hv-warning: #f59e0b;
+    --hv-warning-soft: rgba(245, 158, 11, 0.14);
+    --hv-danger: #f87171;
+    --hv-danger-soft: rgba(248, 113, 113, 0.14);
+    --hv-info: #60a5fa;
+    --hv-info-soft: rgba(96, 165, 250, 0.14);
+    --hv-neutral-soft: rgba(148, 163, 184, 0.14);
+    --hv-bg: #0b1620;
+    --hv-surface: #12212e;
+    --hv-surface-2: #172937;
+    --hv-surface-raised: #1a2d3c;
+    --hv-sidebar-bg: #0e1b26;
+    --hv-sidebar-text: #a9b8c5;
+    --hv-text: #e6edf3;
+    --hv-text-2: #9fb0bf;
+    --hv-text-3: #6b7f90;
+    --hv-border: #223646;
+    --hv-border-strong: #2e4558;
+    --hv-focus: #2bb6c5;
+    --hv-overlay: rgba(0, 0, 0, 0.6);
+    --hv-series-1: #14a3b3;
+    --hv-series-2: #e76624;
+    --hv-series-3: #9887ef;
+    --hv-series-4: #d28e05;
+    --hv-series-muted: #3a4f61;
+    --hv-seq-1: #123c44;
+    --hv-seq-2: #13616b;
+    --hv-seq-3: #148895;
+    --hv-seq-4: #2bb6c5;
+    --hv-seq-5: #8be0e8;
+    --hv-grid: #1e3141;
+    --hv-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --hv-shadow-2: 0 4px 14px rgba(0, 0, 0, 0.35);
+    --hv-shadow-3: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
