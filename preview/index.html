@@ -1,1 +1,25 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Construction OS</title></head><body><div id="app"></div><script type="module" src="/src/main.js"></script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="HadramVexa Construction OS — demo preview with sample data" />
+    <meta name="theme-color" content="#142D40" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Construction OS — HadramVexa (Demo)</title>
+    <script>
+        // Apply saved theme/language before first paint to avoid a flash.
+        try {
+            const p = JSON.parse(localStorage.getItem("hv.prefs.v1") || "{}");
+            document.documentElement.dataset.hvTheme = p.theme || "light";
+            if (p.lang === "en") { document.documentElement.lang = "en"; document.documentElement.dir = "ltr"; }
+        } catch (e) {}
+    </script>
+</head>
+<body>
+    <div id="app"></div>
+    <noscript>This demo requires JavaScript.</noscript>
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

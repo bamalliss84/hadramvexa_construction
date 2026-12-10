@@ -1,15 +1,26 @@
 {
   "name": "hadramvexa-construction-preview",
   "private": true,
+  "version": "0.2.0",
   "type": "module",
+  "description": "HadramVexa Construction OS — standalone OWL demo preview (mock data, not an accounting system)",
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "lint": "node scripts/lint.mjs"
   },
   "dependencies": {
-    "@odoo/owl": "^2.8.0"
+    "@fontsource/ibm-plex-sans-arabic": "^5.1.0",
+    "@fontsource/inter": "^5.1.0",
+    "@odoo/owl": "2.5.1"
   },
   "devDependencies": {
-    "vite": "^6.0.0"
+    "happy-dom": "^15.11.0",
+    "jsdom": "^25.0.1",
+    "sass": "^1.80.0",
+    "vite": "^6.0.0",
+    "vitest": "^2.1.0"
   }
 }
